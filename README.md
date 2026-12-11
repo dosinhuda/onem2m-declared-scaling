@@ -1,6 +1,6 @@
 # Declaration-driven tenant sharding for a oneM2M CSE
 
-Testbed scripts, controller, measurement data and analysis for the manuscript "Knowing the Load Before It Arrives: Declaration-Driven Tenant Sharding for a oneM2M Common Services Entity" (Do Sinh, ver 4.0, 2026, prepared for the Journal of Telecommunications and Information Technology).
+Testbed scripts, controller, measurement data and analysis for the manuscript "Knowing the Load Before It Arrives: Declaration-Driven Tenant Sharding for a oneM2M Common Services Entity" (Do Sinh, ver 4.2). Version 4.2 was submitted to the Journal of Telecommunications and Information Technology on 11 December 2026 (submission 3248).
 
 A oneM2M application entity (AE) can declare its future traffic with activityPatternElements (schedules and dataSizeIndicator) and with the subscriptions on its containers. The controller reads these declarations and turns them into processor demand. Before a declared burst it starts a second CSE instance B on its own dedicated core, warms it, copies the records of half of the tenants and moves their Kubernetes Services. A spare instance S (Burstable, warmed once) takes these tenants when instance A saturates before the move. This configuration is called B0XF in the manuscript.
 
@@ -32,7 +32,7 @@ A oneM2M application entity (AE) can declare its future traffic with activityPat
 
 Each archive holds one directory per run. A run directory contains one CSV per tenant (`t<i>.csv`: send time, operation, tenant, latency in ms, status), the controller log `ctrl.jsonl`, cgroup samples `cgstat.jsonl`, CSE metrics, pod placement and the summary. `npm run unpack` extracts every archive into `data/raw/`. Account names and home paths of the lab machines were replaced by `<user>`.
 
-| Archive prefix | Phase | Section of ver 4.0 |
+| Archive prefix | Phase | Section of ver 4.2 |
 |---|---|---|
 | `VC`, `VW30` | Fixed limit, no limit, cpu.max.burst and in-place resize on node 1 | 6.1, 6.2 |
 | `R2C`, `R2W30`, `H2C`, `H2W30`, `R3C`, `R3W30`, `H3C`, `H3W30` | Node 2 without and with the neighbour (R and H) | 6.3 |
@@ -64,7 +64,7 @@ Three machines, each with one Intel Xeon E5-2680 v4 (14 cores, 28 threads) and 3
 
 The replay workload in `deploy/p1/trace-intel-0316/` was derived from the Intel Lab Data (http://db.csail.mit.edu/labdata/labdata.html), collected by Peter Bodik, Wei Hong, Carlos Guestrin, Sam Madden, Mark Paskin and Romain Thibaux in the Intel Berkeley Research lab in 2004. The original file is not included; `trace-intel.js` rebuilds the workload from it. The authors of the data grant permission to use or reproduce it and ask that published work acknowledge their efforts.
 
-## Main results (ver 4.0, node 2, 16 tenants, late notifications during the burst)
+## Main results (ver 4.2, node 2, 16 tenants, late notifications during the burst)
 
 | Cell | B0XF | In-place resize (B0P) | One core, quota (B0) |
 |---|---|---|---|
