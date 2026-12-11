@@ -1,0 +1,12 @@
+{"run":"WT30-T16-B0-r1","burst":{"per":351,"thr":87,"thr_ms":612.794,"use_ms":29011.877,"dt":35.031},"first5":{"per":46,"thr":18,"thr_ms":184.39,"use_ms":4302.713,"dt":4.573}}
+{"run":"WT30-T16-B0-r2","burst":{"per":350,"thr":69,"thr_ms":471.91,"use_ms":28938.456,"dt":34.963},"first5":{"per":46,"thr":15,"thr_ms":111.999,"use_ms":4384.513,"dt":4.551}}
+{"run":"WT30-T16-B0-r3","burst":{"per":349,"thr":55,"thr_ms":372.822,"use_ms":29034.597,"dt":34.946},"first5":{"per":45,"thr":20,"thr_ms":245.619,"use_ms":4399.215,"dt":4.564}}
+{"run":"WT30-T16-B0P-r1","burst":{"per":348,"thr":0,"thr_ms":0,"use_ms":28615.697,"dt":34.797},"first5":{"per":46,"thr":0,"thr_ms":0,"use_ms":4245.753,"dt":4.539}}
+{"run":"WT30-T16-B0P-r2","burst":{"per":349,"thr":0,"thr_ms":0,"use_ms":28723.939,"dt":34.837},"first5":{"per":45,"thr":0,"thr_ms":0,"use_ms":4216.54,"dt":4.505}}
+{"run":"WT30-T16-B0P-r3","burst":{"per":349,"thr":0,"thr_ms":0,"use_ms":28768.858,"dt":34.853},"first5":{"per":46,"thr":0,"thr_ms":0,"use_ms":4274.104,"dt":4.547}}
+{"run":"WTC-T16-B0-r1","burst":{"per":349,"thr":75,"thr_ms":1920.375,"use_ms":26987.195,"dt":34.923},"first5":{"per":46,"thr":41,"thr_ms":1652.704,"use_ms":4392.497,"dt":4.594}}
+{"run":"WTC-T16-B0-r2","burst":{"per":350,"thr":62,"thr_ms":897.691,"use_ms":27207.873,"dt":34.981},"first5":{"per":47,"thr":32,"thr_ms":677.238,"use_ms":4563.71,"dt":4.665}}
+{"run":"WTC-T16-B0-r3","burst":{"per":351,"thr":70,"thr_ms":1236.746,"use_ms":26887.445,"dt":35.088},"first5":{"per":46,"thr":36,"thr_ms":992.036,"use_ms":4469.719,"dt":4.629}}
+{"run":"WTC-T16-B0P-r1","burst":{"per":349,"thr":0,"thr_ms":0,"use_ms":26553.849,"dt":34.901},"first5":{"per":52,"thr":0,"thr_ms":0,"use_ms":5361.539,"dt":5.178}}
+{"run":"WTC-T16-B0P-r2","burst":{"per":349,"thr":0,"thr_ms":0,"use_ms":26291.29,"dt":34.899},"first5":{"per":45,"thr":0,"thr_ms":0,"use_ms":4811.755,"dt":4.532}}
+{"run":"WTC-T16-B0P-r3","burst":{"per":349,"thr":0,"thr_ms":0,"use_ms":26327.284,"dt":34.837},"first5":{"per":52,"thr":0,"thr_ms":0,"use_ms":5329.766,"dt":5.172}}

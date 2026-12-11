@@ -1,0 +1,16 @@
+{
+ "onosDevice": "of:0000000000000001",
+ "csfPorts": {
+  "REG": 8001, "SEC": 8001,
+  "SUB": 8002, "NOT": 8002,
+  "DMR": 8003,
+  "CMDH": 8005, "DIS": 8005, "GMG": 8005, "LOC": 8005, "NSE": 8005, "SCA": 8005, "SEMANTICS": 8005, "TMG": 8005, "TM": 8005,
+  "DMG": 8004, "ASM": 8004, "SCM": 8004
+ },
+ "tenants": [
+  { "id": "t0", "sla": 1, "vni": 1000, "dnn": "iot0", "slice": "slice-t0" },
+  { "id": "t1", "sla": 1, "vni": 1001, "dnn": "iot1", "slice": "slice-t1" },
+  { "id": "t2", "sla": 1, "vni": 1002, "dnn": "iot2", "slice": "slice-t2" },
+  { "id": "t3", "sla": 1, "vni": 1003, "dnn": "iot3", "slice": "slice-t3" }
+ ]
+}

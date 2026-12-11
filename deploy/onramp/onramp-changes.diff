@@ -1,0 +1,45 @@
+a3928d2c1771512aedc60a694e9f5232d5b5e99d
+28c28,31
+<       ran_subnet: "172.20.0.0/16"   # gNB network; "" derives it from the access interface
+---
+>       iface: aether0
+>       ran_subnet: ""   # gNB network; "" derives it from the access interface
+>     core:
+>       iface: aether0
+39,40c42
+<     ip: "10.76.28.113"
+<     # external_traffic_policy: Local  # Options: Cluster or Local
+---
+>     ip: "10.250.0.1"
+42c44
+< gnbsim:
+---
+> ueransim:
+45,47c47,48
+<       image: ghcr.io/omec-project/5gc-gnbsim:rel-2.3.2
+<       prefix: gnbsim
+<       count: 1
+---
+>       image: aetherproject/ueransim:rel-1.0.0
+>       name: ueransim
+49,56c50,52
+<       macvlan:
+<         name: gnbnet
+< 
+<   router:
+<     data_iface: ens18
+<     macvlan:
+<       subnet_prefix: "172.20"
+< 
+---
+>       name: host
+>   gnb:
+>     ip: "10.250.0.1"
+59c55,59
+<       - "deps/gnbsim/config/gnbsim-default.yaml"
+---
+>       gnb: "deps/ueransim/config/custom-gnb.yaml"
+>       ue: "deps/ueransim/config/custom-ue.yaml"
+>     # 1:
+>     #   gnb: "deps/ueransim/config/custom-gnb-1.yaml"
+>     #   ue: "deps/ueransim/config/custom-ue-1.yaml"

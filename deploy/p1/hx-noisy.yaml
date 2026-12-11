@@ -1,0 +1,14 @@
+# Pha hàng xóm (bài 1, 2026-11-09): pod chiếm CPU còn lại của node1. request 12 lõi để B0P vẫn nâng được tới khoảng 4 lõi
+# (node1 đã cấp 11.7 lõi, allocatable 28). Không đặt limit; 28 luồng quay liên tục, nên nút bão hòa và CPU được chia theo request.
+apiVersion: v1
+kind: Pod
+metadata: { name: hx-noisy, namespace: onem2m, labels: { app: hx-noisy } }
+spec:
+  nodeSelector: { kubernetes.io/hostname: node1 }
+  restartPolicy: Never
+  containers:
+    - name: spin
+      image: node:20-alpine
+      imagePullPolicy: IfNotPresent
+      command: ["node", "-e", "const {Worker}=require('worker_threads');for(let i=0;i<27;i++)new Worker('for(;;){}',{eval:true});for(;;){}"]
+      resources: { requests: { cpu: "12", memory: 64Mi }, limits: { memory: 256Mi } }

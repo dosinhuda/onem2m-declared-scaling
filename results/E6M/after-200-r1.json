@@ -1,0 +1,1 @@
+{"role":"mono","t":1794243799750,"ops":{"DIS":2035,"DEREG":66,"REG":352,"CNT":266,"SUB":266,"NOTIFY_SENT":763,"RET":2457,"CIN":497,"NOTIFY_ERR":250},"calls":{},"cpu_ms":5682.385,"rss_mb":56.80078125,"served":{"n":433,"p50":0.192968,"p95":0.259108,"p99":0.32624},"lag":{"n":0,"p50":0,"p95":0},"evq":0,"evqMax":0,"replay":null,"migrate":null,"nq":null,"up_s":161.833}

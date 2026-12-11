@@ -1,0 +1,8 @@
+{"load_ms":8157,"tenants":16,"cin":1000}
+{"load_ms":21299,"tenants":16,"cin":3000}
+{"load_ms":14994,"tenants":32,"cin":1000}
+{"load_ms":40765,"tenants":32,"cin":3000}
+{"load_ms":27825,"tenants":64,"cin":1000}
+{"load_ms":80388,"tenants":64,"cin":3000}
+{"load_ms":55175,"tenants":128,"cin":1000}
+{"load_ms":161749,"tenants":128,"cin":3000}

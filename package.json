@@ -1,0 +1,14 @@
+{
+  "name": "onem2m-declared-scaling",
+  "version": "3.1.0",
+  "private": true,
+  "description": "Declaration-driven tenant sharding for a oneM2M CSE on dedicated cores: testbed scripts, controller with spare instance, measurement data and analysis",
+  "engines": {
+    "node": ">=12"
+  },
+  "scripts": {
+    "unpack": "mkdir -p data/raw && for f in data/*.tar.gz; do tar xzf \"$f\" -C data/raw; done",
+    "charts": "node tools/p1v3-charts.js"
+  },
+  "license": "AGPL-3.0-or-later"
+}

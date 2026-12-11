@@ -1,0 +1,72 @@
+proxy:
+  enabled: false
+  http_proxy: ""
+  https_proxy: ""
+  no_proxy: "localhost,127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,10.42.0.0/16,10.43.0.0/16,.svc,.svc.cluster.local,.cluster.local"
+
+airgapped:
+  enabled: false
+  allow_purge: false
+
+k8s:
+  rke2:
+    version: v1.36.4+rke2r1
+    config:
+      token: "<set-your-own-rke2-token>"
+      port: 9345
+      params_file:
+        master: "deps/k8s/roles/rke2/templates/master-config.yaml"
+        worker: "deps/k8s/roles/rke2/templates/worker-config.yaml"
+
+  helm:
+    version: v3.20.0
+
+core:
+  values_file: "deps/5gc/roles/core/templates/sdcore-5g-values.yaml"
+  networks:
+    access:
+      iface: aether0
+      ran_subnet: ""   # gNB network; "" derives it from the access interface
+    core:
+      iface: aether0
+  helm:
+    local_charts: false      # set chart_ref to local path name if true
+    chart_ref: oci://ghcr.io/omec-project/sd-core
+    chart_version: 5.0.0
+  upf:
+    mode: af_packet      # Options: af_packet or dpdk
+    instances:
+      default:
+        ue_ip_pool: "192.168.100.0/24"
+  amf:
+    ip: "10.250.0.1"
+
+ueransim:
+  docker:
+    container:
+      image: aetherproject/ueransim:rel-1.0.0
+      name: ueransim
+    network:
+      name: host
+  gnb:
+    ip: "10.250.0.1"
+  servers:
+    0:
+      gnb: "deps/ueransim/config/custom-gnb.yaml"
+      ue: "deps/ueransim/config/custom-ue.yaml"
+    # 1:
+    #   gnb: "deps/ueransim/config/custom-gnb-1.yaml"
+    #   ue: "deps/ueransim/config/custom-ue-1.yaml"
+
+amp:
+  monitor_dashboard: "deps/amp/roles/monitor-load/templates/5g-monitoring"
+
+  monitor:
+    helm:
+      chart_ref: rancher/rancher-monitoring
+      chart_version: 110.0.1+up80.9.1-rancher.19
+
+  monitor_crd:
+    helm:
+      chart_ref: rancher/rancher-monitoring-crd
+      chart_version: 110.0.1+up80.9.1-rancher.19

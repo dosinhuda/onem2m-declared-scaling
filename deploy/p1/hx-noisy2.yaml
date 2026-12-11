@@ -1,0 +1,15 @@
+# Pha hàng xóm bản 2 (bài 1, 2026-11-09): CSE và pod hàng xóm cùng đặt trên node2, đường dữ liệu (UE, UPF, bộ sinh tải) ở node1 không bị ảnh hưởng.
+# node2 đã cấp 1.6 trên 28 lõi; request 20 lõi để B0P vẫn nâng được tới khoảng 4 lõi. Không limit, 28 luồng quay.
+apiVersion: v1
+kind: Pod
+metadata: { name: hx-noisy, namespace: onem2m, labels: { app: hx-noisy } }
+spec:
+  nodeSelector: { kubernetes.io/hostname: node2 }
+  tolerations: [{ key: testbed.role/edge, operator: Exists, effect: NoSchedule }]
+  restartPolicy: Never
+  containers:
+    - name: spin
+      image: node:20-alpine
+      imagePullPolicy: IfNotPresent
+      command: ["node", "-e", "const {Worker}=require('worker_threads');for(let i=0;i<27;i++)new Worker('for(;;){}',{eval:true});for(;;){}"]
+      resources: { requests: { cpu: "20", memory: 64Mi }, limits: { memory: 256Mi } }
