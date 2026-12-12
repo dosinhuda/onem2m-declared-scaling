@@ -1,6 +1,6 @@
 # Declaration-driven tenant sharding for a oneM2M CSE
 
-Testbed scripts, controller, measurement data and analysis for the manuscript "Knowing the Load Before It Arrives: Declaration-Driven Tenant Sharding for a oneM2M Common Services Entity" (Do Sinh, ver 4.2). Version 4.2 was submitted to the Journal of Telecommunications and Information Technology on 11 December 2026 (submission 3248).
+Testbed scripts, controller, measurement data and analysis for the manuscript "Knowing the Load Before It Arrives: Declaration-Driven Tenant Sharding for a oneM2M Common Services Entity" (Do Sinh, ver 4.2).  
 
 A oneM2M application entity (AE) can declare its future traffic with activityPatternElements (schedules and dataSizeIndicator) and with the subscriptions on its containers. The controller reads these declarations and turns them into processor demand. Before a declared burst it starts a second CSE instance B on its own dedicated core, warms it, copies the records of half of the tenants and moves their Kubernetes Services. A spare instance S (Burstable, warmed once) takes these tenants when instance A saturates before the move. This configuration is called B0XF in the manuscript.
 
